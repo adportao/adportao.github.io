@@ -172,19 +172,38 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sch b{display:block;font:500 19px/1.3 var(--sa);color:var(--floresta)}
 .sch small{display:block;font-size:15px;color:var(--oliva);margin-top:4px}
 .note{margin-top:18px;font-size:14px;color:var(--oliva)}
+.cgr{min-width:0}
+.cgh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.cgl{font:700 12px/1 var(--tm);letter-spacing:.28em;text-transform:uppercase;color:var(--oliva)}
+.cgr .cga button{border-color:rgba(64,85,54,.35);color:var(--floresta)}
+.cgr .cga button:hover{background:var(--floresta);color:var(--broto)}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin-bottom:22px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 18px;border:1px solid rgba(64,85,54,.35);color:var(--musgo);font:500 14px/1 var(--sa);white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.chips button:hover{border-color:var(--floresta);color:var(--floresta)}
+.chips button[aria-selected=true]{background:var(--floresta);border-color:var(--floresta);color:var(--broto)}
+.chips button.vz{border-style:dashed;color:var(--salvia)}
+.cpan{animation:cin .5s var(--ease)}
+@keyframes cin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.cpan .ct2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.cpan h3{font:400 clamp(36px,3.4vw,52px)/.95 var(--se);text-transform:uppercase;color:var(--floresta)}
+.cpan .ad{font-size:15px;color:var(--oliva)}
+.cpan .nn{font:400 15px/1 var(--se);color:var(--oliva);white-space:nowrap}
+.cvz{border:1px dashed var(--salvia);padding:28px;color:var(--oliva)}
+
 @media(max-width:900px){.cg{grid-template-columns:1fr;gap:28px}.sch li{grid-template-columns:96px minmax(0,1fr)}.sch .d{grid-column:1/-1}}
 </style>
 <section class="band" id="cultos">
   <div class="wrap cg">
     <div class="rv"><p class="eb">Cultos</p><h2 class="h2" style="margin:16px 0 22px">Toda semana tem lugar pra você</h2><p>Chegue alguns minutos antes: a recepção vai te receber na porta e mostrar onde ficam as crianças.</p><div class="bts" style="margin-top:28px"><a class="btn ol" href="#contato">Avisar que vou</a></div></div>
-    <div class="rv">
-      <ul class="sch">
-        <li><span class="d">Domingo</span><span class="t">9h</span><span><b>Escola Bíblica Dominical</b><small>Classes para crianças, jovens e adultos</small></span></li>
-        <li><span class="d">Domingo</span><span class="t">19h</span><span><b>Culto da família</b><small>Ministério infantil durante todo o culto</small></span></li>
-        <li><span class="d">Quarta</span><span class="t">20h</span><span><b>Culto de oração e ensino</b><small>Palavra, oração e pedidos da semana</small></span></li>
-        <li><span class="d">Sábado</span><span class="t">20h</span><span><b>Culto de jovens · G.A</b><small>Louvor, mensagem e comunhão depois</small></span></li>
-      </ul>
-      <p class="note">Horários de exemplo, a confirmar com a secretaria da igreja.</p>
+    <div class="rv cgr">
+      <div class="cgh">
+        <p class="cgl">Escolha a congregação</p>
+        <div class="arr cga"><button id="cP" aria-label="Congregação anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button id="cN" aria-label="Próxima congregação"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Congregações da AD Portão"></div>
+      <div class="cpan" id="cpan" role="tabpanel" aria-live="polite"></div>
+      <p class="note" id="cnote"></p>
     </div>
   </div>
 </section>
@@ -372,6 +391,35 @@ mP.onclick=()=>mtr.scrollBy({left:-step(),behavior:'smooth'});mN.onclick=()=>mtr
 const upd=()=>{const max=mtr.scrollWidth-mtr.clientWidth;const p=max>0?mtr.scrollLeft/max:1;mP.disabled=mtr.scrollLeft<4;mN.disabled=mtr.scrollLeft>max-4;mbi.style.width=Math.max(12,mtr.clientWidth/mtr.scrollWidth*100)+'%';mbi.style.transform=`translateX(${p*(100/(Math.max(12,mtr.clientWidth/mtr.scrollWidth*100)/100)-100)}%)`};
 mtr.addEventListener('scroll',upd,{passive:true});const ro=new ResizeObserver(upd);ro.observe(mtr);upd();
 mtr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();mN.click()}if(e.key==='ArrowLeft'){e.preventDefault();mP.click()}});
+
+
+/* congregações */
+const SEDE=[['Domingo','9h','Escola Bíblica Dominical','Classes para crianças, jovens e adultos'],['Domingo','19h','Culto da família','Ministério infantil durante todo o culto'],['Quarta','20h','Culto de oração e ensino','Palavra, oração e pedidos da semana'],['Sábado','20h','Culto de jovens · G.A','Louvor, mensagem e comunhão depois']];
+const CONG=[
+ {n:'AD Portão Sede',a:'Rua São Domingos, 178 · Portão/RS',h:SEDE},
+ {n:'Vila Rica',a:'Endereço a preencher',h:null},
+ {n:'Portão Novo',a:'Endereço a preencher',h:null},
+ {n:'Albino Kern',a:'Endereço a preencher',h:null},
+ {n:'Ebenezer',a:'Endereço a preencher',h:null}];
+while(CONG.length<15)CONG.push({n:'Congregação '+(CONG.length+1),a:'',h:null,vz:1});
+const chips=$('#chips'),pan=$('#cpan'),cnote=$('#cnote');let ci=0;
+chips.innerHTML=CONG.map((c,i)=>`<button role="tab" id="cg${i}" aria-selected="${i===0}" aria-controls="cpan" class="${c.vz?'vz':''}" data-i="${i}">${c.n}</button>`).join('');
+function showC(i,scroll){
+ ci=(i+CONG.length)%CONG.length;const c=CONG[ci];
+ chips.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-selected',k===ci));
+ const b=chips.children[ci];if(scroll)chips.scrollTo({left:b.offsetLeft-chips.offsetLeft-8,behavior:'smooth'});
+ pan.setAttribute('aria-labelledby','cg'+ci);
+ const body=c.vz?`<div class="cvz">Espaço reservado para mais uma congregação da AD Portão.</div>`:c.h?`<ul class="sch">${c.h.map(r=>`<li><span class="d">${r[0]}</span><span class="t">${r[1]}</span><span><b>${r[2]}</b><small>${r[3]}</small></span></li>`).join('')}</ul>`:`<div class="cvz">Horários dos cultos a confirmar com a liderança da congregação.</div>`;
+ pan.innerHTML=`<div class="ct2"><div><h3>${c.n}</h3>${c.a?`<p class="ad">${c.a}</p>`:''}</div><span class="nn">${String(ci+1).padStart(2,'0')} / ${CONG.length}</span></div>${body}`;
+ pan.style.animation='none';pan.offsetHeight;pan.style.animation='';
+ cnote.textContent=c.h?'Horários de exemplo, a confirmar com a secretaria da igreja.':'';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showC(+b.dataset.i,true)});
+chips.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showC(ci+(e.key==='ArrowRight'?1:-1),true);chips.children[ci].focus()}});
+$('#cP').onclick=()=>showC(ci-1,true);$('#cN').onclick=()=>showC(ci+1,true);
+let tx=null;pan.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+pan.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showC(ci+(d<0?1:-1),true);tx=null});
+showC(0);
 
 /* contact form */
 let kind='visita';
