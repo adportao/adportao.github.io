@@ -191,7 +191,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ctg{font:700 11px/1 var(--tm);letter-spacing:.26em;text-transform:uppercase;color:var(--oliva);margin-bottom:8px}
 .go2{display:inline-block;margin-top:8px;font:500 14px/1.3 var(--sa);color:var(--floresta);border-bottom:1px solid var(--luz)}
 .go2:hover{color:var(--oliva)}
-.cmap{margin-top:22px;border:1px solid var(--sc);background:var(--branco)}
+.cmap{margin:0 0 24px;border:1px solid var(--sc);background:var(--branco)}
 .cmap iframe{display:block;width:100%;aspect-ratio:16/9;border:0;filter:saturate(.75) hue-rotate(-8deg)}
 .cmap figcaption{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:14px;color:var(--musgo);border-top:1px solid var(--sc)}
 .pin2{width:10px;height:10px;border-radius:50%;background:var(--luz);box-shadow:0 0 0 4px rgba(150,227,28,.25);flex:none}
@@ -209,9 +209,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="arr cga"><button id="cP" aria-label="Congregação anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button id="cN" aria-label="Próxima congregação"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
       </div>
       <div class="chips" id="chips" role="tablist" aria-label="Congregações da AD Portão"></div>
+      <figure class="cmap"><iframe id="cmapf" title="Mapa de Portão com a congregação selecionada" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption><span class="pin2" aria-hidden="true"></span><span id="cmapl">Passe o mouse sobre uma congregação</span></figcaption></figure>
       <div class="cpan" id="cpan" role="tabpanel" aria-live="polite"></div>
       <p class="note" id="cnote"></p>
-      <figure class="cmap"><iframe id="cmapf" title="Mapa de Portão com a congregação selecionada" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption><span class="pin2" aria-hidden="true"></span><span id="cmapl">Passe o mouse sobre uma congregação</span></figcaption></figure>
     </div>
   </div>
 </section>
