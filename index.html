@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AD Portão</title>
+<meta name="claude:search" content="Site institucional da Assembleia de Deus de Portão, igreja evangélica pentecostal no Rio Grande do Sul, com o tema 2027 amar e servir. Mostra horários de culto, ministérios, campanhas do ano, o caminho de quem visita pela primeira vez, onde fica a sede e formulários de visita e pedido de oração que abrem no WhatsApp. Faixas em verde-floresta escuro alternadas com off-white, títulos em serifa alta e uma luz verde-limão.">
+<meta name="description" content="Assembleia de Deus de Portão (RS): cultos, ministérios, campanhas 2027 e como fazer sua primeira visita. Aqui tem lugar pra você.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a church's home page, warm and calm, "amar & servir"
+   IDEA   the AD Portão 2027 visual guide made into a site: deep forest bands, a grid like the guide's, one shaft of lime light
+   PICTURE the hero: the lava-pés silhouette standing on the light, beside the theme in tall serif capitals
+   COLOUR floresta #1A2818 and mata #32462F bands, linho #F3F4E7 ground, oliva/sálvia support, luz #96E31C accent
+   TYPE   Instrument Serif (in place of Darkones) for titles, Poppins for text, Times bold spaced caps for labels
+   LAYOUT fixed bar; hero two columns (text, picture); bands alternate dark and light like the HOFF site; phone stacks */
+:root{color-scheme:light;--preto:#000;--floresta:#1A2818;--mata:#32462F;--musgo:#405536;--oliva:#53683F;--salvia:#83966D;--sc:#B6C6A8;--broto:#EBFFDA;--linho:#F3F4E7;--branco:#fff;--luz:#96E31C;--pad:clamp(20px,4vw,56px);--ease:cubic-bezier(.16,1,.3,1);--se:"Instrument Serif",Georgia,serif;--sa:Poppins,system-ui,sans-serif;--tm:"Times New Roman",Times,serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--linho);color:var(--musgo);font:300 17px/1.6 var(--sa);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
+.eb{font:700 13px/1.2 var(--tm);letter-spacing:.32em;text-transform:uppercase;color:var(--oliva)}
+.h2{font:400 clamp(44px,5.6vw,84px)/.9 var(--se);text-transform:uppercase;color:var(--floresta);text-wrap:balance}
+.dk{background:var(--floresta);color:var(--sc)}.dk .h2{color:var(--broto)}.dk .eb{color:var(--sc)}
+.mt{background:var(--mata);color:var(--sc)}.mt .h2{color:var(--broto)}.mt .eb{color:var(--sc)}
+.amp{font-style:italic;text-transform:none;color:var(--luz)}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.band{padding-block:clamp(72px,10vw,130px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;background:var(--luz);color:var(--floresta);font:600 15px/1 var(--sa);transition:background .3s,transform .4s var(--ease)}
+.btn:hover{background:var(--broto);transform:translateY(-2px)}
+.btn.gh{background:transparent;color:var(--broto);box-shadow:inset 0 0 0 1px rgba(235,255,218,.5)}
+.btn.gh:hover{background:var(--broto);color:var(--floresta)}
+.btn.ol{background:var(--floresta);color:var(--broto)}.btn.ol:hover{background:var(--musgo)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#pre{position:fixed;inset:0;z-index:300;background:var(--floresta);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#pre.out{opacity:0;visibility:hidden}
+#pre img{width:120px;animation:pin 1.1s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:80px;display:flex;align-items:center;gap:32px;padding:0 var(--pad);color:var(--broto);transition:height .4s var(--ease),background .4s,box-shadow .4s}
+.nav.sc{height:66px;background:rgba(26,40,24,.94);box-shadow:0 1px 0 rgba(182,198,168,.18)}
+.nav .lg{display:flex;align-items:center;gap:12px;font:700 13px/1 var(--tm);letter-spacing:.3em}
+.nav .lg img{width:44px;height:45px;transition:width .4s var(--ease),height .4s var(--ease)}
+.nav.sc .lg img{width:36px;height:37px}
+.nav .links{margin-left:auto;display:flex;gap:28px;font:400 15px/1 var(--sa)}
+.nav .links a{position:relative;padding:8px 0}
+.nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--luz);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{min-height:44px;padding:0 20px}
+.nav .ic{display:none;margin-left:auto;width:44px;height:44px;place-items:center}
+#menu{position:fixed;inset:0;z-index:190;background:var(--floresta);display:flex;flex-direction:column;padding:110px var(--pad) 40px;gap:8px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--ease),visibility .7s}
+#menu.on{clip-path:inset(0);visibility:visible}
+#menu a{font:400 46px/1.15 var(--se);text-transform:uppercase;color:var(--broto)}
+@media(max-width:980px){.nav .links,.nav>.btn{display:none}.nav .ic{display:grid}}
+</style>
+<div id="pre" aria-hidden="true"><img src="emblema-branco.png" alt=""></div>
+<header class="nav" id="nav">
+  <a class="lg" href="#topo" aria-label="AD Portão, início"><img src="emblema-branco.png" alt="Emblema da Assembleia de Deus de Portão"><span>AD PORTÃO</span></a>
+  <nav class="links" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#cultos">Cultos</a><a href="#ministerios">Ministérios</a><a href="#primeira-vez">Primeira vez</a><a href="#agenda">Agenda 2027</a><a href="#contato">Contato</a></nav>
+  <a class="btn" href="#contato">Quero visitar</a>
+  <button class="ic" id="mBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10h18M5 18h18"/></svg></button>
+</header>
+<div id="menu"><a href="#sobre">Sobre</a><a href="#cultos">Cultos</a><a href="#ministerios">Ministérios</a><a href="#primeira-vez">Primeira vez</a><a href="#agenda">Agenda 2027</a><a href="#contato">Contato</a></div>
+
+<main id="topo">
+<style>
+.hero{position:relative;min-height:100svh;background:var(--floresta);color:var(--sc);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:120px 0 56px}
+.hero .gd{position:absolute;inset:0;background:url(grade.png) center/560px repeat;opacity:.07;pointer-events:none}
+.hero .lz{position:absolute;right:6%;top:-8%;width:min(520px,44vw);opacity:.95;pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translate(-14px,18px) rotate(-3deg)}}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center}
+.sls{display:grid}
+.sl{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:26px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .7s ease,transform .9s var(--ease),visibility .7s}
+.sl.on{opacity:1;visibility:visible;transform:none}
+.hero h1{font:400 clamp(64px,9vw,148px)/.84 var(--se);text-transform:uppercase;color:var(--broto);text-wrap:balance}
+.hero .sub{max-width:520px;font-size:clamp(17px,1.4vw,20px);color:var(--sc)}
+.bts{display:flex;flex-wrap:wrap;gap:12px}
+.hnav{display:flex;align-items:center;gap:14px;margin-top:42px}
+.dot{width:10px;height:10px;border-radius:99px;background:rgba(182,198,168,.35);transition:width .5s var(--ease),background .3s}
+.dot.on{width:44px;background:var(--luz)}
+.dotb{display:grid;place-items:center;width:44px;height:44px}
+.hnm{display:flex;flex-wrap:wrap;gap:20px 48px;list-style:none;padding:28px 0 0;margin-top:48px;border-top:1px solid rgba(182,198,168,.22)}
+.hnm b{display:block;font:400 48px/.9 var(--se);color:var(--broto)}
+.hnm span{display:block;margin-top:8px;font-size:14px}
+.hpic{position:relative;align-self:end}
+.hpic img{width:100%;filter:brightness(0) invert(92%) sepia(12%) saturate(500%) hue-rotate(40deg);opacity:.92}
+.hpic figcaption{margin-top:14px;font:700 12px/1.3 var(--tm);letter-spacing:.3em;text-transform:uppercase;color:var(--salvia)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.hpic{order:-1;max-width:420px}.hero{padding-top:100px}.lz{width:70vw!important;right:-10%!important}}
+</style>
+<section class="hero" id="hero" aria-label="Destaques">
+  <div class="gd" aria-hidden="true"></div>
+  <img class="lz" src="luz.webp" alt="" aria-hidden="true">
+  <div class="wrap hg">
+    <div>
+      <p class="eb" style="color:var(--sc);margin-bottom:22px">Assembleia de Deus · Portão/RS</p>
+      <div class="sls">
+        <div class="sl on" data-s="0">
+          <h1>Amar <span class="amp">&amp;</span> servir</h1>
+          <p class="sub">O tema da AD Portão para 2027 nasce do lava-pés: Jesus serviu primeiro e nos deu o exemplo. Queremos amar quem chega e servir a nossa cidade.</p>
+          <div class="bts"><a class="btn" href="#primeira-vez">Faça sua primeira visita</a><a class="btn gh" href="#cultos">Ver horários</a></div>
+        </div>
+        <div class="sl" data-s="1">
+          <h1>Aqui tem lugar pra você</h1>
+          <p class="sub">Venha do jeito que você está. Alguém vai te receber pelo nome, as crianças têm espaço próprio e o café é antes do culto.</p>
+          <div class="bts"><a class="btn" href="#contato">Quero visitar</a><a class="btn gh" href="#primeira-vez">Como é a primeira vez</a></div>
+        </div>
+        <div class="sl" data-s="2">
+          <h1>Série Recomeço</h1>
+          <p class="sub">Em janeiro de 2027, quatro domingos sobre recomeçar na família, nas emoções, nas finanças e na fé. Traga quem você ama.</p>
+          <div class="bts"><a class="btn" href="#agenda">Ver a agenda 2027</a><a class="btn gh" href="#contato">Pedir oração</a></div>
+        </div>
+      </div>
+      <div class="hnav" role="tablist" aria-label="Destaques">
+        <button class="dotb" role="tab" aria-selected="true" aria-label="Destaque 1" data-s="0"><i class="dot on"></i></button>
+        <button class="dotb" role="tab" aria-selected="false" aria-label="Destaque 2" data-s="1"><i class="dot"></i></button>
+        <button class="dotb" role="tab" aria-selected="false" aria-label="Destaque 3" data-s="2"><i class="dot"></i></button>
+      </div>
+      <ul class="hnm"><li><b>1.100</b><span>membros na igreja</span></li><li><b>6</b><span>ministérios para todas as idades</span></li><li><b>2027</b><span>ano de amar &amp; servir</span></li></ul>
+    </div>
+    <figure class="hpic"><img src="lavapes.png" alt="Silhueta de Jesus lavando os pés de um discípulo"><figcaption>João 13 · “Eu vos dei o exemplo”</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.sb{background:var(--mata)}
+.sbg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.stmt{font:400 clamp(26px,2.6vw,40px)/1.22 var(--sa);letter-spacing:-.02em;color:var(--broto);font-weight:400}
+.stmt .w{opacity:.25;transition:opacity .3s linear}
+.stmt .w.on{opacity:1}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:64px}
+.pil div{border-top:1px solid rgba(182,198,168,.3);padding-top:22px}
+.pil b{display:block;font:400 34px/1 var(--se);text-transform:uppercase;color:var(--broto);margin-bottom:10px}
+.fach{margin-top:64px;position:relative;overflow:hidden}
+.fach img{width:100%;aspect-ratio:1347/333;object-fit:cover;filter:grayscale(.4) sepia(.2) hue-rotate(40deg)}
+.fach figcaption{margin-top:12px;font-size:14px;color:var(--sc)}
+@media(max-width:900px){.sbg{grid-template-columns:1fr;gap:28px}.pil{grid-template-columns:1fr}}
+</style>
+<section class="sb mt band" id="sobre">
+  <div class="wrap">
+    <div class="sbg">
+      <div class="rv"><p class="eb">Sobre a AD Portão</p><h2 class="h2" style="margin-top:16px">Uma família que caminha junto</h2></div>
+      <p class="stmt" id="stmt">Somos a Assembleia de Deus de Portão, uma igreja evangélica pentecostal com 1.100 membros e ministérios para todas as idades. Acreditamos que ninguém encontra Jesus sozinho: por isso acolhemos quem chega, caminhamos junto e servimos a cidade com o evangelho, a cultura e a ação social.</p>
+    </div>
+    <div class="pil">
+      <div class="rv"><b>Evangelismo</b><p>Levar a Palavra a Portão, nas ruas, nos lares e nas redes.</p></div>
+      <div class="rv"><b>Cultura</b><p>Louvor, música e encontros que reúnem as famílias da cidade.</p></div>
+      <div class="rv"><b>Ação social</b><p>Cuidado prático com quem precisa: visitas, oração e ajuda.</p></div>
+    </div>
+    <figure class="fach rv"><img src="fachada.jpg" alt="Fachada da Assembleia de Deus de Portão, com a faixa Centro de Evangelismo, Cultura e Ação Social"><figcaption>Nossa sede: Centro de Evangelismo, Cultura e Ação Social · Rua São Domingos, 178, Portão/RS</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
+.sch{list-style:none;padding:0;border-top:1px solid var(--sc)}
+.sch li{display:grid;grid-template-columns:150px 120px minmax(0,1fr);gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--sc);transition:background .3s,padding .4s var(--ease)}
+.sch li:hover{background:rgba(182,198,168,.22);padding-inline:14px}
+.sch .d{font:700 13px/1.2 var(--tm);letter-spacing:.24em;text-transform:uppercase;color:var(--oliva)}
+.sch .t{font:400 52px/.9 var(--se);color:var(--floresta);white-space:nowrap}
+.sch b{display:block;font:500 19px/1.3 var(--sa);color:var(--floresta)}
+.sch small{display:block;font-size:15px;color:var(--oliva);margin-top:4px}
+.note{margin-top:18px;font-size:14px;color:var(--oliva)}
+@media(max-width:900px){.cg{grid-template-columns:1fr;gap:28px}.sch li{grid-template-columns:96px minmax(0,1fr)}.sch .d{grid-column:1/-1}}
+</style>
+<section class="band" id="cultos">
+  <div class="wrap cg">
+    <div class="rv"><p class="eb">Cultos</p><h2 class="h2" style="margin:16px 0 22px">Toda semana tem lugar pra você</h2><p>Chegue alguns minutos antes: a recepção vai te receber na porta e mostrar onde ficam as crianças.</p><div class="bts" style="margin-top:28px"><a class="btn ol" href="#contato">Avisar que vou</a></div></div>
+    <div class="rv">
+      <ul class="sch">
+        <li><span class="d">Domingo</span><span class="t">9h</span><span><b>Escola Bíblica Dominical</b><small>Classes para crianças, jovens e adultos</small></span></li>
+        <li><span class="d">Domingo</span><span class="t">19h</span><span><b>Culto da família</b><small>Ministério infantil durante todo o culto</small></span></li>
+        <li><span class="d">Quarta</span><span class="t">20h</span><span><b>Culto de oração e ensino</b><small>Palavra, oração e pedidos da semana</small></span></li>
+        <li><span class="d">Sábado</span><span class="t">20h</span><span><b>Culto de jovens · G.A</b><small>Louvor, mensagem e comunhão depois</small></span></li>
+      </ul>
+      <p class="note">Horários de exemplo, a confirmar com a secretaria da igreja.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.mh{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px;flex-wrap:wrap}
+.arr{display:flex;gap:10px}
+.arr button{width:50px;height:50px;display:grid;place-items:center;border:1px solid rgba(182,198,168,.45);color:var(--broto);transition:background .3s,color .3s}
+.arr button:hover{background:var(--broto);color:var(--floresta)}
+.arr button:disabled{opacity:.3;pointer-events:none}
+.mtr{--ed:calc(max(0px,(100vw - 1280px) / 2) + var(--pad));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--ed);scroll-padding-inline:var(--ed)}
+.mtr::-webkit-scrollbar{display:none}
+.mc{flex:none;width:clamp(280px,26vw,360px);scroll-snap-align:start;background:var(--linho);color:var(--musgo);display:flex;flex-direction:column}
+.mc .tp{position:relative;height:200px;background:var(--c,var(--oliva));overflow:hidden;display:flex;align-items:flex-end;padding:20px}
+.mc .tp span{font:400 120px/.75 var(--se);color:rgba(235,255,218,.2);position:absolute;right:16px;top:14px}
+.mc .tp em{font:700 12px/1 var(--tm);letter-spacing:.3em;text-transform:uppercase;font-style:normal;color:var(--broto)}
+.mc .bd{padding:24px 22px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.mc h3{font:400 40px/.92 var(--se);text-transform:uppercase;color:var(--floresta)}
+.mc p{font-size:15.5px;line-height:1.55}
+.mc .q{margin-top:auto;padding-top:14px;border-top:1px solid var(--sc);font:500 14px/1.3 var(--sa);color:var(--oliva)}
+.mbar{height:2px;background:rgba(182,198,168,.25);margin:32px calc(max(0px,(100vw - 1280px) / 2) + var(--pad)) 0}
+.mbar i{display:block;height:100%;width:20%;background:var(--luz);transition:transform .3s}
+</style>
+<section class="dk band" id="ministerios" style="padding-inline:0">
+  <div class="wrap mh">
+    <div class="rv"><p class="eb">Ministérios</p><h2 class="h2" style="margin-top:16px">Um lugar para cada idade</h2></div>
+    <div class="arr"><button id="mP" aria-label="Ministério anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button id="mN" aria-label="Próximo ministério"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="mtr" id="mtr" tabindex="0" aria-label="Lista de ministérios"></div>
+  <div class="mbar" aria-hidden="true"><i id="mbi"></i></div>
+</section>
+
+<style>
+.pv{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px}
+.steps{list-style:none;padding:0;display:grid;gap:16px;counter-reset:s}
+.steps li{background:var(--branco);padding:28px 30px;display:grid;grid-template-columns:70px minmax(0,1fr);gap:20px;align-items:start}
+.steps .n{font:400 64px/.85 var(--se);color:var(--oliva)}
+.steps h3{font:500 21px/1.3 var(--sa);color:var(--floresta);margin-bottom:6px}
+.steps li.hl{background:var(--floresta);color:var(--sc)}.steps li.hl h3{color:var(--broto)}.steps li.hl .n{color:var(--luz)}
+@media(max-width:900px){.pv{grid-template-columns:1fr;gap:28px}.steps li{grid-template-columns:52px minmax(0,1fr);padding:22px}}
+</style>
+<section class="band" id="primeira-vez" style="background:var(--branco)">
+  <div class="wrap pv">
+    <div class="rv"><p class="eb">Primeira vez</p><h2 class="h2" style="margin:16px 0 22px">O que esperar na sua visita</h2><p>Sabemos que entrar numa igreja nova pode dar frio na barriga. Por isso preparamos cada passo, do convite ao cafezinho.</p></div>
+    <ol class="steps">
+      <li class="rv"><span class="n">1</span><div><h3>Avise que vem</h3><p>Mande uma mensagem pelo formulário abaixo. Respondemos em até 2 horas e alguém vai te esperar na entrada.</p></div></li>
+      <li class="rv"><span class="n">2</span><div><h3>Recepção pelo nome</h3><p>A equipe com o crachá “Posso ajudar?” mostra onde sentar e leva as crianças ao ministério infantil.</p></div></li>
+      <li class="rv hl"><span class="n">3</span><div><h3>Ninguém fica exposto</h3><p>Damos as boas-vindas sem pedir que o visitante fique de pé. No final, um café rápido e um pequeno presente.</p></div></li>
+      <li class="rv"><span class="n">4</span><div><h3>A gente não te esquece</h3><p>Nos dias seguintes, uma mensagem para saber como você está e se podemos orar por algo.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.ca{position:relative;overflow:hidden;padding:34px 30px 32px;min-height:420px;display:flex;flex-direction:column;gap:14px;background:var(--bg);color:var(--fg)}
+.ca .eb{color:var(--fg);opacity:.85}
+.ca h3{font:400 clamp(48px,4.4vw,68px)/.88 var(--se);text-transform:uppercase;color:var(--tt)}
+.ca p{font-size:16px}
+.ca .dt{margin-top:auto;padding-top:18px;border-top:1px solid currentColor;font:500 15px/1.3 var(--sa);opacity:.9}
+.ca .big{position:absolute;right:-10px;bottom:-40px;font:400 220px/.8 var(--se);opacity:.08;color:var(--tt);pointer-events:none}
+@media(max-width:900px){.ag{grid-template-columns:1fr}.ca{min-height:0}}
+</style>
+<section class="band" id="agenda">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px"><p class="eb">Agenda 2027</p><h2 class="h2" style="margin:16px 0 20px">Três momentos para trazer quem você ama</h2><p>Cada campanha termina num culto pensado para quem nunca veio. Guarde as datas e convide alguém.</p></div>
+    <div class="ag">
+      <article class="ca rv" style="--bg:var(--floresta);--fg:var(--sc);--tt:var(--broto)"><p class="eb">Natal · dezembro</p><h3>Esperança tem nome</h3><p>Jesus é a esperança para quem chega cansado ao fim do ano. Cantata com as crianças da igreja.</p><p class="dt">Culto de Natal com a família</p><span class="big" aria-hidden="true">25</span></article>
+      <article class="ca rv" style="--bg:var(--oliva);--fg:var(--broto);--tt:var(--branco)"><p class="eb">Janeiro · 4 domingos</p><h3>Recomeço</h3><p>Família, emoções, finanças e fé. Uma série para quem precisa começar de novo.</p><p class="dt">Culto de decisão em 31/1</p><span class="big" aria-hidden="true">31</span></article>
+      <article class="ca rv" style="--bg:var(--sc);--fg:var(--floresta);--tt:var(--floresta)"><p class="eb" style="color:var(--floresta)">Páscoa · março</p><h3>Vivo</h3><p>A ressurreição muda tudo: testemunhos de vidas transformadas aqui em Portão.</p><p class="dt">Culto de Páscoa em 28/3, com programação infantil</p><span class="big" aria-hidden="true">28</span></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.ct dl{display:grid;gap:22px;margin-top:40px}
+.ct dt{font:700 12px/1 var(--tm);letter-spacing:.3em;text-transform:uppercase;color:var(--sc);margin-bottom:6px}
+.ct dd{margin:0;color:var(--broto);font-size:17px}
+.tabs{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:0 20px;border:1px solid rgba(182,198,168,.4);color:var(--sc);font:500 15px/1 var(--sa)}
+.tabs button[aria-selected=true]{background:var(--broto);color:var(--floresta);border-color:var(--broto)}
+form{background:var(--mata);padding:clamp(24px,3vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl.full{grid-column:1/-1}
+.fl label{font:700 12px/1 var(--tm);letter-spacing:.24em;text-transform:uppercase;color:var(--sc)}
+.fl input,.fl select,.fl textarea{font:400 16px/1.4 var(--sa);color:var(--broto);background:transparent;border:0;border-bottom:1px solid rgba(182,198,168,.45);padding:10px 0;border-radius:0;outline:0;width:100%}
+.fl select option{color:#000}
+.fl textarea{resize:vertical;min-height:96px}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-bottom-color:var(--luz)}
+.fl input::placeholder,.fl textarea::placeholder{color:rgba(182,198,168,.7)}
+.fs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.fs small{font-size:14px;color:var(--sc);max-width:360px}
+.out{grid-column:1/-1;display:none;background:var(--floresta);padding:20px 22px;color:var(--broto)}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:400 15px/1.5 var(--sa);margin:10px 0 16px;color:var(--sc)}
+.er{font-size:14px;color:#ffd2c2}
+@media(max-width:900px){.ct{grid-template-columns:1fr;gap:28px}form{grid-template-columns:1fr}}
+</style>
+<section class="dk band" id="contato">
+  <div class="wrap ct">
+    <div class="rv">
+      <p class="eb">Contato</p><h2 class="h2" style="margin-top:16px">Vem com a gente</h2>
+      <p style="margin-top:22px">Avise que vai visitar ou deixe seu pedido de oração. A mensagem é montada aqui e enviada pelo WhatsApp da igreja.</p>
+      <dl>
+        <div><dt>Sede</dt><dd>Rua São Domingos, 178 · Portão/RS</dd></div>
+        <div><dt>WhatsApp</dt><dd id="wTxt">Número da secretaria a preencher</dd></div>
+        <div><dt>Redes</dt><dd>YouTube, Facebook e Instagram oficial da AD Portão</dd></div>
+      </dl>
+    </div>
+    <div class="rv">
+      <div class="tabs" role="tablist" aria-label="Tipo de mensagem"><button role="tab" aria-selected="true" data-k="visita" id="tbV">Quero visitar</button><button role="tab" aria-selected="false" data-k="oracao" id="tbO">Pedido de oração</button></div>
+      <form id="fm" novalidate>
+        <div class="fl"><label for="fNome">Seu nome</label><input id="fNome" autocomplete="name" placeholder="Como podemos te chamar"></div>
+        <div class="fl"><label for="fTel">WhatsApp</label><input id="fTel" type="tel" autocomplete="tel" placeholder="(51) 9 0000-0000"></div>
+        <div class="fl full" id="wQuando"><label for="fQuando">Quando pretende vir</label><select id="fQuando"><option>Domingo à noite · Culto da família</option><option>Domingo de manhã · Escola Bíblica</option><option>Quarta · Culto de oração</option><option>Sábado · Culto de jovens</option><option>Ainda não sei</option></select></div>
+        <div class="fl full"><label for="fMsg" id="lMsg">Quer contar algo?</label><textarea id="fMsg" placeholder="Vou com a família, tenho dois filhos pequenos…"></textarea></div>
+        <div class="fs"><small id="fHint">Ninguém vai te constranger: só queremos te receber bem.</small><button class="btn" type="submit">Montar mensagem</button></div>
+        <p class="er" id="fEr" role="alert" style="grid-column:1/-1;display:none"></p>
+        <div class="out" id="fOut" aria-live="polite"><b>Sua mensagem está pronta</b><pre id="fTxt"></pre><div class="bts"><a class="btn" id="fWa" href="#" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn gh" type="button" id="fCp">Copiar texto</button></div></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--floresta);color:var(--sc);border-top:1px solid rgba(182,198,168,.18)}
+.ft{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr);gap:48px;padding-block:72px}
+.ft .tg{font:400 clamp(48px,5vw,72px)/.88 var(--se);text-transform:uppercase;color:var(--broto);margin-top:24px}
+.ft h3{font:700 12px/1 var(--tm);letter-spacing:.3em;text-transform:uppercase;color:var(--salvia);margin-bottom:16px}
+.ft ul{list-style:none;padding:0;display:grid;gap:10px}
+.ft a:hover{color:var(--broto)}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:24px 32px;border-top:1px solid rgba(182,198,168,.18);font-size:14px}
+@media(max-width:900px){.ft{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="wrap ft">
+    <div><img src="emblema-branco.png" alt="Emblema da Assembleia de Deus de Portão" width="96" height="98"><p class="tg">Amar <span class="amp">&amp;</span> servir</p></div>
+    <div><h3>Navegue</h3><ul><li><a href="#sobre">Sobre</a></li><li><a href="#cultos">Cultos</a></li><li><a href="#ministerios">Ministérios</a></li><li><a href="#primeira-vez">Primeira vez</a></li><li><a href="#agenda">Agenda 2027</a></li></ul></div>
+    <div><h3>Visite</h3><p>Rua São Domingos, 178<br>Portão · Rio Grande do Sul</p><p style="margin-top:14px">AD Portão — aqui tem lugar pra você.</p></div>
+  </div>
+  <div class="wrap fb"><span>© 2026 Assembleia de Deus de Portão</span><span>AD PORTÃO 2027</span></div>
+</footer>
+
+<script>
+{
+const WHATS='';/* número da secretaria com DDI, ex.: 5551900000000 */
+const $=s=>document.querySelector(s);
+addEventListener('load',()=>setTimeout(()=>$('#pre').classList.add('out'),500));
+setTimeout(()=>$('#pre').classList.add('out'),2500);
+const nav=$('#nav');const onS=()=>nav.classList.toggle('sc',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+const mb=$('#mBtn'),menu=$('#menu');
+mb.addEventListener('click',()=>{const on=menu.classList.toggle('on');mb.setAttribute('aria-expanded',on)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('on');mb.setAttribute('aria-expanded',false)}));
+
+/* hero banners */
+const sl=[...document.querySelectorAll('.sl')],db=[...document.querySelectorAll('.dotb')];let cur=0,tm;
+function go(i){cur=(i+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));db.forEach((d,k)=>{d.setAttribute('aria-selected',k===cur);d.firstElementChild.classList.toggle('on',k===cur)});clearTimeout(tm);tm=setTimeout(()=>go(cur+1),7000)}
+db.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.s)));go(0);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* statement lights up word by word */
+const st=$('#stmt');st.innerHTML=st.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const ws=[...st.querySelectorAll('.w')];
+const lit=()=>{const r=st.getBoundingClientRect(),h=innerHeight;const p=Math.min(1,Math.max(0,(h*.85-r.top)/(r.height+h*.35)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))};
+addEventListener('scroll',lit,{passive:true});lit();
+
+/* ministries */
+const MIN=[
+['Crianças','Do berçário aos 11 anos','Ministério infantil em todos os cultos de domingo, com aula bíblica para cada idade.','Seu filho fica em sala própria, com equipe preparada.','#53683F'],
+['Adolescentes','12 a 17 anos','Encontros, discipulado e espaço para as perguntas que a idade traz.','Um lugar para ser ouvido e crescer na fé.','#405536'],
+['Jovens · G.A','18 a 30 anos','O G.A reúne os jovens no culto de sábado, nos eventos e no Overflow.','Louvor alto, Palavra direta e muita comunhão.','#32462F'],
+['Família','Casais e pais','Encontros de casais e ensino bíblico sobre casamento, filhos e finanças.','Cuidado para a sua casa inteira.','#83966D'],
+['Evangelismo','Na cidade toda','Ações nos bairros, visitas e a igreja na rua, levando esperança a Portão.','Quem foi alcançado vira quem alcança.','#405536'],
+['Mídias','Comunicação','Transmissão dos cultos, redes sociais e o convite semanal para os membros.','Um culto gravado vira dez convites na semana.','#53683F']];
+const mtr=$('#mtr');
+mtr.innerHTML=MIN.map((m,i)=>`<article class="mc"><div class="tp" style="--c:${m[4]}"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span><em>${m[1]}</em></div><div class="bd"><h3>${m[0]}</h3><p>${m[2]}</p><p class="q">${m[3]}</p></div></article>`).join('');
+const mP=$('#mP'),mN=$('#mN'),mbi=$('#mbi');
+const step=()=>mtr.querySelector('.mc').offsetWidth+20;
+mP.onclick=()=>mtr.scrollBy({left:-step(),behavior:'smooth'});mN.onclick=()=>mtr.scrollBy({left:step(),behavior:'smooth'});
+const upd=()=>{const max=mtr.scrollWidth-mtr.clientWidth;const p=max>0?mtr.scrollLeft/max:1;mP.disabled=mtr.scrollLeft<4;mN.disabled=mtr.scrollLeft>max-4;mbi.style.width=Math.max(12,mtr.clientWidth/mtr.scrollWidth*100)+'%';mbi.style.transform=`translateX(${p*(100/(Math.max(12,mtr.clientWidth/mtr.scrollWidth*100)/100)-100)}%)`};
+mtr.addEventListener('scroll',upd,{passive:true});const ro=new ResizeObserver(upd);ro.observe(mtr);upd();
+mtr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();mN.click()}if(e.key==='ArrowLeft'){e.preventDefault();mP.click()}});
+
+/* contact form */
+let kind='visita';
+const tabs=[$('#tbV'),$('#tbO')];
+tabs.forEach(t=>t.addEventListener('click',()=>{kind=t.dataset.k;tabs.forEach(x=>x.setAttribute('aria-selected',x===t));$('#wQuando').style.display=kind==='visita'?'':'none';$('#lMsg').textContent=kind==='visita'?'Quer contar algo?':'Pelo que podemos orar?';$('#fMsg').placeholder=kind==='visita'?'Vou com a família, tenho dois filhos pequenos…':'Escreva aqui o seu pedido. Ele fica entre você e a equipe de oração.';$('#fHint').textContent=kind==='visita'?'Ninguém vai te constranger: só queremos te receber bem.':'Seu pedido é tratado com respeito e discrição.';$('#fOut').classList.remove('on')}));
+if(WHATS)$('#wTxt').textContent='+'+WHATS;
+$('#fm').addEventListener('submit',e=>{
+  e.preventDefault();const nome=$('#fNome').value.trim(),tel=$('#fTel').value.trim(),msg=$('#fMsg').value.trim(),er=$('#fEr');
+  if(!nome){er.textContent='Escreva seu nome para a gente saber quem procurar.';er.style.display='block';$('#fNome').focus();return}
+  if(kind==='oracao'&&!msg){er.textContent='Conte pelo que podemos orar.';er.style.display='block';$('#fMsg').focus();return}
+  er.style.display='none';
+  const txt=kind==='visita'?`Oi! Aqui é ${nome}. Quero visitar a AD Portão: ${$('#fQuando').value}.${msg?'\n'+msg:''}${tel?'\nMeu WhatsApp: '+tel:''}`:`Oi! Aqui é ${nome}. Tenho um pedido de oração:\n${msg}${tel?'\nMeu WhatsApp: '+tel:''}`;
+  $('#fTxt').textContent=txt;$('#fWa').href=(WHATS?`https://wa.me/${WHATS}`:'https://wa.me/')+'?text='+encodeURIComponent(txt);$('#fOut').classList.add('on');
+});
+$('#fCp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#fTxt').textContent);$('#fCp').textContent='Copiado'}catch(err){$('#fCp').textContent='Selecione e copie o texto'}});
+}
+</script>
+</body>
+</html>
