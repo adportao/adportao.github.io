@@ -77,7 +77,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <main id="topo">
 <style>
 .hero{position:relative;min-height:100svh;background:var(--floresta);color:var(--sc);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:120px 0 56px}
-.hero .gd{position:absolute;inset:0;background:url(grade.png) center/560px repeat;opacity:.07;pointer-events:none}
 .hero .lz{position:absolute;right:6%;top:-8%;width:min(520px,44vw);opacity:.95;pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
 @keyframes sway{to{transform:translate(-14px,18px) rotate(-3deg)}}
 .hg{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center}
@@ -100,7 +99,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media(max-width:900px){.hg{grid-template-columns:1fr}.hpic{order:-1;max-width:420px}.hero{padding-top:100px}.lz{width:70vw!important;right:-10%!important}}
 </style>
 <section class="hero" id="hero" aria-label="Destaques">
-  <div class="gd" aria-hidden="true"></div>
   <img class="lz" src="luz.webp" alt="" aria-hidden="true">
   <div class="wrap hg">
     <div>
