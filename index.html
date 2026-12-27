@@ -68,11 +68,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div id="pre" aria-hidden="true"><img src="emblema-branco.png" alt=""></div>
 <header class="nav" id="nav">
   <a class="lg" href="#topo" aria-label="AD Portão, início"><img src="emblema-branco.png" alt="Emblema da Assembleia de Deus de Portão"><span>AD PORTÃO</span></a>
-  <nav class="links" aria-label="Principal"><a href="#sobre">Sobre</a><a href="#cultos">Cultos</a><a href="#ministerios">Ministérios</a><a href="#primeira-vez">Primeira vez</a><a href="#agenda">Agenda 2027</a><a href="#contato">Contato</a></nav>
+  <nav class="links" aria-label="Principal"><a href="#janeiro-profetico">Janeiro Profético</a><a href="#sobre">Sobre</a><a href="#cultos">Cultos</a><a href="#ministerios">Ministérios</a><a href="#primeira-vez">Primeira vez</a><a href="#agenda">Agenda 2027</a><a href="#contato">Contato</a></nav>
   <a class="btn" href="#contato">Quero visitar</a>
   <button class="ic" id="mBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10h18M5 18h18"/></svg></button>
 </header>
-<div id="menu"><a href="#sobre">Sobre</a><a href="#cultos">Cultos</a><a href="#ministerios">Ministérios</a><a href="#primeira-vez">Primeira vez</a><a href="#agenda">Agenda 2027</a><a href="#contato">Contato</a></div>
+<div id="menu"><a href="#janeiro-profetico">Janeiro Profético</a><a href="#sobre">Sobre</a><a href="#cultos">Cultos</a><a href="#ministerios">Ministérios</a><a href="#primeira-vez">Primeira vez</a><a href="#agenda">Agenda 2027</a><a href="#contato">Contato</a></div>
 
 <main id="topo">
 <style>
@@ -131,6 +131,37 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </section>
 
+
+<style>
+.jp{position:relative;overflow:hidden}
+.jph{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:48px}
+.jph .h2{font-size:clamp(52px,7vw,112px)}
+.jsub{font:700 13px/1.4 var(--tm);letter-spacing:.3em;text-transform:uppercase;color:var(--luz);margin-top:18px}
+.jg{position:relative;list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.jd{display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;background:rgba(235,255,218,.06);border:1px solid rgba(182,198,168,.22);transition:background .3s,transform .4s var(--ease),border-color .3s}
+.jd:hover{background:rgba(235,255,218,.12);transform:translateY(-4px);border-color:var(--luz)}
+.jd.fds{background:rgba(150,227,28,.1)}
+.jn{font:700 11px/1 var(--tm);letter-spacing:.28em;text-transform:uppercase;color:var(--salvia)}
+.jt{font:400 clamp(40px,3.6vw,56px)/.9 var(--se);color:var(--broto);margin-top:10px}
+.jw{font:500 15px/1.2 var(--sa);color:var(--broto)}
+.jdt{font-size:14px;color:var(--sc)}
+.jd.hoje{background:var(--luz);border-color:var(--luz)}
+.jd.hoje .jn,.jd.hoje .jt,.jd.hoje .jw,.jd.hoje .jdt{color:var(--floresta)}
+.jleg{position:relative;display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px;font-size:15px}
+.jleg b{color:var(--broto);font-weight:500}
+@media(max-width:1100px){.jg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.jph{grid-template-columns:1fr;gap:20px}.jg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="dk band jp" id="janeiro-profetico" aria-labelledby="jpT">
+  <div class="wrap">
+    <div class="jph rv">
+      <div><p class="eb">Janeiro 2027</p><h2 class="h2" id="jpT" style="margin-top:16px">Janeiro Profético</h2><p class="jsub">12 dias de propósito · 01 a 12 de janeiro</p></div>
+      <div><p>Doze noites seguidas de culto para começar o ano na presença de Deus. Venha todos os dias e traga alguém com você.</p><div class="bts" style="margin-top:24px"><a class="btn" href="#contato">Quero participar</a></div></div>
+    </div>
+    <ol class="jg rv" aria-label="Horários dos 12 dias"><li class="jd" data-d="2027-01-01"><span class="jn">Dia 01</span><span class="jt">20h</span><span class="jw">Sexta</span><span class="jdt">01/01</span></li><li class="jd fds" data-d="2027-01-02"><span class="jn">Dia 02</span><span class="jt">19h30</span><span class="jw">Sábado</span><span class="jdt">02/01</span></li><li class="jd fds" data-d="2027-01-03"><span class="jn">Dia 03</span><span class="jt">19h</span><span class="jw">Domingo</span><span class="jdt">03/01</span></li><li class="jd" data-d="2027-01-04"><span class="jn">Dia 04</span><span class="jt">20h</span><span class="jw">Segunda</span><span class="jdt">04/01</span></li><li class="jd" data-d="2027-01-05"><span class="jn">Dia 05</span><span class="jt">20h</span><span class="jw">Terça</span><span class="jdt">05/01</span></li><li class="jd" data-d="2027-01-06"><span class="jn">Dia 06</span><span class="jt">20h</span><span class="jw">Quarta</span><span class="jdt">06/01</span></li><li class="jd" data-d="2027-01-07"><span class="jn">Dia 07</span><span class="jt">20h</span><span class="jw">Quinta</span><span class="jdt">07/01</span></li><li class="jd" data-d="2027-01-08"><span class="jn">Dia 08</span><span class="jt">20h</span><span class="jw">Sexta</span><span class="jdt">08/01</span></li><li class="jd fds" data-d="2027-01-09"><span class="jn">Dia 09</span><span class="jt">19h30</span><span class="jw">Sábado</span><span class="jdt">09/01</span></li><li class="jd fds" data-d="2027-01-10"><span class="jn">Dia 10</span><span class="jt">19h</span><span class="jw">Domingo</span><span class="jdt">10/01</span></li><li class="jd" data-d="2027-01-11"><span class="jn">Dia 11</span><span class="jt">20h</span><span class="jw">Segunda</span><span class="jdt">11/01</span></li><li class="jd" data-d="2027-01-12"><span class="jn">Dia 12</span><span class="jt">20h</span><span class="jw">Terça</span><span class="jdt">12/01</span></li></ol>
+    <p class="jleg"><span><b>Segunda a sexta</b> · 20h</span><span><b>Sábado</b> · 19h30</span><span><b>Domingo</b> · 19h</span></p>
+  </div>
+</section>
 <style>
 .sb{background:var(--mata)}
 .sbg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
@@ -351,7 +382,7 @@ footer{background:var(--floresta);color:var(--sc);border-top:1px solid rgba(182,
 <footer>
   <div class="wrap ft">
     <div><img src="emblema-branco.png" alt="Emblema da Assembleia de Deus de Portão" width="96" height="98"><p class="tg">Amar <span class="amp">&amp;</span> servir</p></div>
-    <div><h3>Navegue</h3><ul><li><a href="#sobre">Sobre</a></li><li><a href="#cultos">Cultos</a></li><li><a href="#ministerios">Ministérios</a></li><li><a href="#primeira-vez">Primeira vez</a></li><li><a href="#agenda">Agenda 2027</a></li></ul></div>
+    <div><h3>Navegue</h3><ul><li><a href="#janeiro-profetico">Janeiro Profético</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#cultos">Cultos</a></li><li><a href="#ministerios">Ministérios</a></li><li><a href="#primeira-vez">Primeira vez</a></li><li><a href="#agenda">Agenda 2027</a></li></ul></div>
     <div><h3>Visite</h3><p>Rua São Domingos, 178<br>Portão · Rio Grande do Sul</p><p style="margin-top:14px">AD Portão — aqui tem lugar pra você.</p></div>
   </div>
   <div class="wrap fb"><span>© 2026 Assembleia de Deus de Portão</span><span>AD PORTÃO 2027</span></div>
@@ -447,6 +478,8 @@ let tx=null;pan.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{pass
 pan.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)showC(ci+(d<0?1:-1),true);tx=null});
 showC(0);
 
+/* janeiro profético: destaca o dia de hoje */
+{const hj=new Date();const iso=hj.getFullYear()+'-'+String(hj.getMonth()+1).padStart(2,'0')+'-'+String(hj.getDate()).padStart(2,'0');const el=document.querySelector(`.jd[data-d="${iso}"]`);if(el){el.classList.add('hoje');el.querySelector('.jn').textContent+=' · hoje'}}
 /* contact form */
 let kind='visita';
 const tabs=[$('#tbV'),$('#tbO')];
