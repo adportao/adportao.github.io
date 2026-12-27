@@ -133,14 +133,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 
 <style>
-.jp{position:relative;overflow:hidden}
+.jp{position:relative;overflow:hidden;isolation:isolate}
+.jp::before{content:"";position:absolute;inset:0;z-index:-2;background:url(janeiro-culto.webp) center 62%/cover no-repeat;filter:grayscale(.35)}
+.jp::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(26,40,24,.96) 0%,rgba(26,40,24,.9) 38%,rgba(26,40,24,.74) 70%,rgba(26,40,24,.9) 100%)}
 .jph{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:48px}
 .jph .h2{font-size:clamp(52px,7vw,112px)}
 .jsub{font:700 13px/1.4 var(--tm);letter-spacing:.3em;text-transform:uppercase;color:var(--luz);margin-top:18px}
 .jg{position:relative;list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.jd{display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;background:rgba(235,255,218,.06);border:1px solid rgba(182,198,168,.22);transition:background .3s,transform .4s var(--ease),border-color .3s}
-.jd:hover{background:rgba(235,255,218,.12);transform:translateY(-4px);border-color:var(--luz)}
-.jd.fds{background:rgba(150,227,28,.1)}
+.jd{display:flex;flex-direction:column;gap:6px;padding:20px 18px 18px;background:rgba(26,40,24,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(182,198,168,.22);transition:background .3s,transform .4s var(--ease),border-color .3s}
+.jd:hover{background:rgba(26,40,24,.75);transform:translateY(-4px);border-color:var(--luz)}
+.jd.fds{background:rgba(50,70,47,.65)}
 .jn{font:700 11px/1 var(--tm);letter-spacing:.28em;text-transform:uppercase;color:var(--salvia)}
 .jt{font:400 clamp(40px,3.6vw,56px)/.9 var(--se);color:var(--broto);margin-top:10px}
 .jw{font:500 15px/1.2 var(--sa);color:var(--broto)}
